@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Smart Split</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <h1>Smart Split</h1>
+        <p class="sub">Split an Airbnb fairly by nights stayed.</p>
+      </header>
+
+      <section class="card">
+        <label class="label" for="totalCost">Total Cost</label>
+        <div class="moneyRow">
+          <span class="prefix">$</span>
+          <input id="totalCost" inputmode="decimal" placeholder="850.00" />
+        </div>
+        <p class="hint" id="costHint"></p>
+      </section>
+
+      <section class="card">
+        <div class="rowBetween">
+          <h2>People (Nights)</h2>
+          <button id="addPerson" class="btn">+ Add person</button>
+        </div>
+
+        <div id="peopleList" class="peopleList"></div>
+      </section>
+
+      <section class="card" id="resultsCard">
+        <h2>Results</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="statLabel">Sum check</div>
+            <div class="statValue" id="sumCheck">—</div>
+          </div>
+
+          <div class="stat">
+            <div class="statLabel">Rate per night</div>
+            <div class="statValue" id="ratePerNight">—</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="copySummary" class="btn secondary">Copy Summary</button>
+          <button id="resetAll" class="btn danger">Reset</button>
+        </div>
+
+        <p class="hint" id="resultsHint"></p>
+      </section>
+
+      <footer class="footer">
+        <small
+          >Formula: each person pays <b>nights x rate</b> (with fair
+          rounding).</small
+        >
+      </footer>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
